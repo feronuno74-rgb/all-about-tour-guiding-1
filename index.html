@@ -1,30 +1,563 @@
-feronuno74-rgb
-all-about-tour-guiding-1
-Public
-Set up GitHub Copilot
-AI coding agent for tasks, projects, and automated work.
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour Guiding English — 3 Derslik İnteraktif Rehberlik Materyali</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #0f766e;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 12px;
+    }
 
-Add collaborators to this repository
-Search for people using their GitHub username or email address.
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
 
-Quick setup — if you’ve done this kind of thing before
-or
+    header {
+      background: linear-gradient(135deg, var(--primary), #1e40af);
+      color: white;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    header p { opacity: 0.9; font-size: 0.95rem; }
 
-HTTPS
+    .controls-bar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    select, .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      cursor: pointer;
+      background: white;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary-light);
+      color: white;
+      border-color: var(--primary-light);
+    }
+    .btn-primary:hover { background: var(--primary); }
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { opacity: 0.9; }
 
-SSH
-https://github.com/feronuno74-rgb/all-about-tour-guiding-1.git
-Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 1050px;
+      margin: 24px auto 16px;
+      padding: 0 16px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
 
-…or create a new repository on the command line
-echo "# all-about-tour-guiding-1" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/feronuno74-rgb/all-about-tour-guiding-1.git
-git push -u origin main
-…or push an existing repository from the command line
-git remote add origin https://github.com/feronuno74-rgb/all-about-tour-guiding-1.git
-git branch -M main
-git push -u origin main
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin: 24px 0 12px;
+      border-left: 4px solid var(--primary-light);
+      padding-left: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #e0e7ff;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .en-text { font-size: 1.05rem; font-weight: 600; color: #111827; }
+    .example-text { font-size: 0.9rem; color: var(--muted); font-style: italic; margin-top: 4px; }
+
+    .speak-btn {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .speak-btn:hover { background: var(--primary-light); color: white; }
+
+    .tr-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--accent);
+      transition: 0.2s;
+      user-select: none;
+    }
+    .tr-box .tr-hidden { color: var(--muted); font-size: 0.85rem; }
+    .tr-box .tr-content { display: none; font-weight: 500; }
+    .tr-box.revealed { background: #f0fdfa; border-style: solid; border-color: #99f6e4; }
+    .tr-box.revealed .tr-hidden { display: none; }
+    .tr-box.revealed .tr-content { display: block; }
+
+    .dialogue-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .dialogue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .dialogue-line:last-child { border-bottom: none; }
+    .speaker { font-weight: 700; color: var(--primary); margin-right: 6px; }
+
+    .exercise-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .quiz-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .opt-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f9fafb;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #166534; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+
+    .fill-input {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      width: 180px;
+      margin: 0 4px;
+    }
+    .feedback { font-weight: 600; margin-left: 8px; font-size: 0.9rem; }
+    .ok { color: var(--success); }
+    .err { color: var(--danger); }
+
+    .roleplay-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌍 Tour Guiding English</h1>
+  <p>3 Ders Saatlik İnteraktif Turist Rehberliği İngilizcesi • Sesli Telaffuz • Türkçe Kartlar • Alıştırmalar</p>
+</header>
+
+<div class="controls-bar">
+  <div class="control-group">
+    <label for="accentSelect">Aksan:</label>
+    <select id="accentSelect">
+      <option value="en-US">🇺🇸 Amerikan (US)</option>
+      <option value="en-GB">🇬🇧 İngiliz (UK)</option>
+    </select>
+  </div>
+  <div class="control-group">
+    <label for="rateSelect">Hız:</label>
+    <select id="rateSelect">
+      <option value="1">1.0x (Normal)</option>
+      <option value="0.75">0.75x (Yavaş)</option>
+    </select>
+  </div>
+  <button class="btn btn-accent" id="toggleAllTrBtn">👁️ Tüm Türkçe Anlamları Aç</button>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="lesson1">Ders 1: Kalıplar & Eşdizimler</button>
+  <button class="tab-btn" data-tab="lesson2">Ders 2: Deyimler & Hikayeleştirme</button>
+  <button class="tab-btn" data-tab="lesson3">Ders 3: Rotalar, Tarih & Roleplay</button>
+  <button class="tab-btn" data-tab="dialogues">Örnek Diyaloglar</button>
+  <button class="tab-btn" data-tab="exercises">İnteraktif Alıştırmalar</button>
+</div>
+
+<main>
+  <!-- DERS 1 -->
+  <section id="lesson1" class="section active">
+    <h2>1. En Sık Kullanılan Rehberlik Kalıpları (Essential Phrases)</h2>
+    <div class="grid" id="phrasesGrid"></div>
+
+    <h2>2. Turist Rehberliği Eşdizimleri (Collocations)</h2>
+    <div class="grid" id="collocationsGrid"></div>
+  </section>
+
+  <!-- DERS 2 -->
+  <section id="lesson2" class="section">
+    <h2>1. Turizm ve Anlatım Deyimleri (Idioms)</h2>
+    <div class="grid" id="idiomsGrid"></div>
+
+    <h2>2. Dikkat Çekme ve Geçiş Kalıpları (Storytelling Hooks)</h2>
+    <div class="grid" id="hooksGrid"></div>
+  </section>
+
+  <!-- DERS 3 -->
+  <section id="lesson3" class="section">
+    <h2>1. Rotalar ve Tarih Hakkında İlginç Bilgiler (Did You Know?)</h2>
+    <div class="grid" id="factsGrid"></div>
+
+    <h2>2. Sınıf İçi Roleplay Senaryoları (Son 20 Dakika)</h2>
+    <div class="grid">
+      <div class="roleplay-card">
+        <span class="badge">Senaryo A • Otobüs Karşılaması</span>
+        <p><strong>Görev:</strong> Yağmurlu bir günde grubun moralini yükseltin, günün ilk durağını ve gizli bir yerel restoranı tanıtın.</p>
+        <p class="example-text">Şart: En az 2 collocation (örn. local delicacy, hidden gem) ve 1 karşılama kalıbı kullanın.</p>
+      </div>
+      <div class="roleplay-card">
+        <span class="badge">Senaryo B • Antik Kent Anlatımı</span>
+        <p><strong>Görev:</strong> Efes veya Kapadokya'da grubu durdurup 2 dakikalık etkileyici bir mini tarih anlatımı yapın.</p>
+        <p class="example-text">Şart: "In its heyday" ve "Stand the test of time" deyimleri + 1 ilginç tarihi bilgi.</p>
+      </div>
+      <div class="roleplay-card">
+        <span class="badge">Senaryo C • Kriz Yönetimi</span>
+        <p><strong>Görev:</strong> Müze beklenmedik şekilde kapalı. Grubu sakinleştirip turistik kalabalıktan uzak alternatif bir rotaya yönlendirin.</p>
+        <p class="example-text">Şart: "Off the beaten track" ve "Touch and go" deyimlerini kullanın.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DİYALOGLAR -->
+  <section id="dialogues" class="section">
+    <h2>Örnek Rehber – Turist Diyalogları</h2>
+    <div id="dialoguesContainer"></div>
+  </section>
+
+  <!-- ALIŞTIRMALAR -->
+  <section id="exercises" class="section">
+    <h2>1. Boşluk Doldurma (Fill in the Blanks)</h2>
+    <div class="exercise-card" id="fillBlanksContainer"></div>
+
+    <h2>2. Çoktan Seçmeli Quiz (Multiple Choice)</h2>
+    <div class="exercise-card" id="quizContainer"></div>
+  </section>
+</main>
+
+<script>
+  // --- VERİLER ---
+  const phrases = [
+    { tag: "Karşılama", en: "On behalf of our agency, I’d like to welcome you all aboard.", tr: "Acentemiz adına hepinize hoş geldiniz demek istiyorum." },
+    { tag: "Tanıtım", en: "I’ll be your guide for the day, and Ali is our driver.", tr: "Bugün rehberiniz ben olacağım, şoförümüz de Ali." },
+    { tag: "Güzergah", en: "Our first port of call will be the ancient theater.", tr: "İlk durağımız antik tiyatro olacak." },
+    { tag: "Güvenlik", en: "Please watch your step as you get off the coach.", tr: "Otobüsten inerken lütfen bastığınız yere dikkat edin." },
+    { tag: "Yönlendirme", en: "If you look to your left, you’ll catch a glimpse of the harbor.", tr: "Solunuza bakarsanız limanı görebilirsiniz." },
+    { tag: "Zamanlama", en: "We’ll reconvene right here at 2:30 sharp.", tr: "Tam 14:30'da hemen burada tekrar toplanacağız." },
+    { tag: "Soru Alma", en: "Feel free to jump in if you have any questions along the way.", tr: "Yol boyunca sorunuz olursa çekinmeden araya girebilirsiniz." },
+    { tag: "Kapanış", en: "It’s been an absolute pleasure showing you around today.", tr: "Bugün size burayı gezdirmek büyük bir keyifti." }
+  ];
+
+  const collocations = [
+    { tag: "Collocation", en: "Breathtaking view", ex: "Climb to the top for a breathtaking view of the bay.", tr: "Nefes kesici manzara" },
+    { tag: "Collocation", en: "Hidden gem", ex: "This small cove is a true hidden gem.", tr: "Gizli kalmış cevher / Az bilinen harika yer" },
+    { tag: "Collocation", en: "Rich cultural heritage", ex: "Anatolia is famous for its rich cultural heritage.", tr: "Zengin kültürel miras" },
+    { tag: "Collocation", en: "Cobblestone streets", ex: "Wear comfortable shoes for the cobblestone streets.", tr: "Arnavut kaldırımlı sokaklar" },
+    { tag: "Collocation", en: "Local delicacy", ex: "You must try this local delicacy before you leave.", tr: "Yerel lezzet" },
+    { tag: "Collocation", en: "Well-preserved ruins", ex: "Ephesus has some of the most well-preserved ruins.", tr: "İyi korunmuş kalıntılar" },
+    { tag: "Collocation", en: "Architectural marvel", ex: "Hagia Sophia is considered an architectural marvel.", tr: "Mimari harika" },
+    { tag: "Collocation", en: "Bustling market", ex: "We will have free time at the bustling market.", tr: "Hareketli, cıvıl cıvıl pazar" }
+  ];
+
+  const idioms = [
+    { tag: "Idiom", en: "Off the beaten track", ex: "Today, I’m taking you off the beaten track to a quiet village.", tr: "Turistik kalabalıktan uzak, az bilinen yer" },
+    { tag: "Idiom", en: "Stand the test of time", ex: "Built in the 2nd century, this theater has stood the test of time.", tr: "Zamana meydan okumak" },
+    { tag: "Idiom", en: "Step back in time", ex: "Walking through these gates feels like stepping back in time.", tr: "Zamanda yolculuk yapmak" },
+    { tag: "Idiom", en: "A stone's throw away", ex: "The ancient harbor is just a stone’s throw away.", tr: "Bir taş atımı mesafede, çok yakın" },
+    { tag: "Idiom", en: "In its heyday", ex: "In its heyday, Ephesus was home to over 250,000 people.", tr: "En parlak / altın çağında" },
+    { tag: "Idiom", en: "Feast your eyes on", ex: "Turn the corner and feast your eyes on the Celsus Library.", tr: "Göz ziyafeti çekmek" },
+    { tag: "Idiom", en: "Touch and go", ex: "The weather was touch and go this morning, but now it's sunny.", tr: "Pamuk ipliğine bağlı, belirsiz" },
+    { tag: "Idiom", en: "Call it a day", ex: "We’ve covered a lot of ground; let’s call it a day.", tr: "Günü bitirmek, paydos etmek" }
+  ];
+
+  const hooks = [
+    { tag: "Hook", en: "Believe it or not, this wasn't always a museum.", tr: "İster inanın ister inanmayın, burası her zaman bir müze değildi." },
+    { tag: "Hook", en: "Legend has it that a hidden tunnel runs beneath this square.", tr: "Efsaneye göre bu meydanın altından gizli bir tünel geçiyor." },
+    { tag: "Hook", en: "To put things into perspective, imagine 25,000 spectators cheering here.", tr: "Gözünüzde canlandırmak gerekirse, burada tezahürat yapan 25.000 seyirci hayal edin." },
+    { tag: "Hook", en: "Here’s a little-known fact that most guidebooks miss.", tr: "Çoğu rehber kitabın atladığı, az bilinen bir bilgi..." }
+  ];
+
+  const facts = [
+    { tag: "İpek Yolu", en: "Contrary to its name, the Silk Road wasn't a single road, nor was it just for silk. It carried paper, gunpowder, spices, and even ideas.", tr: "Adının aksine İpek Yolu tek bir yol değildi ve sadece ipek taşınmazdı. Kağıt, barut, baharat ve hatta fikirler taşınırdı." },
+    { tag: "Roma Yolları", en: "The Romans built over 400,000 km of roads and placed a golden milestone in Rome from which all distances were measured.", tr: "Romalılar 400.000 km'den fazla yol inşa etti ve tüm mesafelerin ölçüldüğü altın bir kilometre taşını Roma'ya yerleştirdi." },
+    { tag: "Efes", en: "Ephesus holds one of the world’s oldest advertisements: a carved footprint, a heart, and a coin etched into the marble road.", tr: "Efes dünyanın bilinen en eski reklamlarından birine sahiptir: mermer yola kazınmış bir ayak izi, kalp ve madeni para." },
+    { tag: "Likya Yolu", en: "The Lycian Way connects ancient cities of the Lycian League—the world’s first known democratic federation.", tr: "Likya Yolu, dünyanın bilinen ilk demokratik federasyonu olan Likya Birliği'nin antik kentlerini birbirine bağlar." },
+    { tag: "Kapadokya", en: "Derinkuyu was an 8-level underground metropolis capable of sheltering 20,000 people along with their livestock.", tr: "Derinkuyu, 20.000 insanı hayvanlarıyla birlikte barındırabilen 8 katlı bir yeraltı metropolüydü." }
+  ];
+
+  const dialogues = [
+    {
+      title: "Diyalog 1: Tur Başlangıcı ve Zamanlama",
+      lines: [
+        { speaker: "Guide", en: "Good morning everyone! On behalf of Sun Tours, welcome aboard. Our first port of call is the ancient city.", tr: "Herkese günaydın! Sun Tours adına hoş geldiniz. İlk durağımız antik kent." },
+        { speaker: "Tourist", en: "How long will we have to explore on our own?", tr: "Kendi başımıza gezmek için ne kadar vaktimiz olacak?" },
+        { speaker: "Guide", en: "After our 45-minute guided tour, you'll have an hour of free time. We’ll reconvene right here at 12:30 sharp.", tr: "45 dakikalık rehberli turumuzdan sonra bir saat serbest zamanınız olacak. Tam 12:30'da burada toplanacağız." }
+      ]
+    },
+    {
+      title: "Diyalog 2: Müze Kapalı (Kriz Yönetimi)",
+      lines: [
+        { speaker: "Tourist", en: "Oh no, is the museum really closed for restoration today?", tr: "Olamaz, müze bugün gerçekten restorasyon nedeniyle kapalı mı?" },
+        { speaker: "Guide", en: "Unfortunately, yes. It was touch and go all morning, but don't worry—I have a great backup plan.", tr: "Maalesef evet. Tüm sabah durum belirsizdi ama merak etmeyin, harika bir B planım var." },
+        { speaker: "Guide", en: "I’m taking you off the beaten track to a hidden gem just a stone’s throw away, where we can also try a local delicacy.", tr: "Sizi turistik kalabalıktan uzak, bir taş atımı mesafedeki gizli bir cevhere götürüyorum; orada yerel bir lezzeti de tadabiliriz." }
+      ]
+    }
+  ];
+
+  const fillBlanks = [
+    { before: "Our first ", after: " will be the Celsus Library.", answer: "port of call", hint: "(ilk durağımız)" },
+    { before: "Built 2,000 years ago, this bridge has truly ", after: ".", answer: "stood the test of time", hint: "(zamana meydan okudu)" },
+    { before: "Please ", after: " as you get off the coach.", answer: "watch your step", hint: "(bastığınız yere dikkat edin)" },
+    { before: "We’ll ", after: " right here at 3:00 PM sharp.", answer: "reconvene", hint: "(tekrar toplanacağız)" }
+  ];
+
+  const quizData = [
+    { q: "Which idiom means 'very close'?", options: ["Off the beaten track", "A stone's throw away", "Call it a day"], correct: 1 },
+    { q: "What does 'in its heyday' refer to?", options: ["The period of greatest success", "A rainy day", "Closing time"], correct: 0 },
+    { q: "Which collocation describes traditional stone-paved old streets?", options: ["Bustling market", "Cobblestone streets", "Peak season"], correct: 1 },
+    { q: "If a guide says 'Let's call it a day', what do they mean?", options: ["Let's start the tour", "Let's finish for today", "Let's call the driver"], correct: 1 },
+    { q: "Which phrase is best for inviting questions?", options: ["Watch your step", "Feel free to jump in", "Feast your eyes on"], correct: 1 }
+  ];
+
+  // --- SES MOTORU (Web Speech API) ---
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) {
+      alert("Tarayıcınız sesli okuma özelliğini desteklemiyor.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = document.getElementById('accentSelect').value;
+    utterance.rate = parseFloat(document.getElementById('rateSelect').value);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // --- KART OLUŞTURUCU ---
+  function renderCards(data, containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = data.map(item => `
+      <div class="card">
+        <div>
+          <span class="badge">${item.tag}</span>
+          <div class="card-header">
+            <div>
+              <div class="en-text">${item.en}</div>
+              ${item.ex ? `<div class="example-text">"${item.ex}"</div>` : ''}
+            </div>
+            <button class="speak-btn" title="Dinle" onclick="speakText(\`${(item.en + (item.ex ? '. ' + item.ex : '')).replace(/"/g, '&quot;')}\`)">🔊</button>
+          </div>
+        </div>
+        <div class="tr-box" onclick="this.classList.toggle('revealed')">
+          <span class="tr-hidden">🇹🇷 Türkçe anlamı görmek için tıkla</span>
+          <span class="tr-content">${item.tr}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderCards(phrases, 'phrasesGrid');
+  renderCards(collocations, 'collocationsGrid');
+  renderCards(idioms, 'idiomsGrid');
+  renderCards(hooks, 'hooksGrid');
+  renderCards(facts, 'factsGrid');
+
+  // --- DİYALOGLARI OLUŞTUR ---
+  const dContainer = document.getElementById('dialoguesContainer');
+  dContainer.innerHTML = dialogues.map(d => `
+    <div class="dialogue-box">
+      <h3 style="margin-bottom:10px; color:var(--primary);">${d.title}</h3>
+      ${d.lines.map(l => `
+        <div class="dialogue-line">
+          <div style="flex:1;">
+            <div><span class="speaker">${l.speaker}:</span> ${l.en}</div>
+            <div class="tr-box" style="margin-top:6px;" onclick="this.classList.toggle('revealed')">
+              <span class="tr-hidden">🇹🇷 Çeviriyi göster</span>
+              <span class="tr-content">${l.tr}</span>
+            </div>
+          </div>
+          <button class="speak-btn" onclick="speakText(\`${l.en.replace(/"/g, '&quot;')}\`)">🔊</button>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  // --- BOŞLUK DOLDURMA ---
+  const fbContainer = document.getElementById('fillBlanksContainer');
+  fbContainer.innerHTML = fillBlanks.map((item, idx) => `
+    <div class="quiz-item">
+      <span>${idx + 1}. ${item.before}</span>
+      <input type="text" class="fill-input" id="fb-${idx}" placeholder="${item.hint}" />
+      <span>${item.after}</span>
+      <button class="btn btn-primary" style="margin-left:8px;" onclick="checkFill(${idx})">Kontrol Et</button>
+      <span class="feedback" id="fb-res-${idx}"></span>
+    </div>
+  `).join('');
+
+  function checkFill(idx) {
+    const val = document.getElementById(`fb-${idx}`).value.trim().toLowerCase();
+    const res = document.getElementById(`fb-res-${idx}`);
+    if (val === fillBlanks[idx].answer.toLowerCase()) {
+      res.textContent = "✅ Doğru!";
+      res.className = "feedback ok";
+    } else {
+      res.textContent = `❌ Doğru cevap: ${fillBlanks[idx].answer}`;
+      res.className = "feedback err";
+    }
+  }
+
+  // --- QUIZ ---
+  const qContainer = document.getElementById('quizContainer');
+  qContainer.innerHTML = quizData.map((item, qIdx) => `
+    <div class="quiz-item">
+      <div><strong>${qIdx + 1}. ${item.q}</strong></div>
+      <div class="quiz-options" id="q-opts-${qIdx}">
+        ${item.options.map((opt, oIdx) => `
+          <button class="opt-btn" onclick="checkQuiz(${qIdx}, ${oIdx}, this)">${opt}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  function checkQuiz(qIdx, oIdx, btn) {
+    const parent = document.getElementById(`q-opts-${qIdx}`);
+    const buttons = parent.querySelectorAll('.opt-btn');
+    buttons.forEach(b => b.disabled = true);
+    if (oIdx === quizData[qIdx].correct) {
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+      buttons[quizData[qIdx].correct].classList.add('correct');
+    }
+  }
+
+  // --- SEKMELER ---
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // --- TÜM TÜRKÇELERİ AÇ / GİZLE ---
+  let allRevealed = false;
+  document.getElementById('toggleAllTrBtn').addEventListener('click', function () {
+    allRevealed = !allRevealed;
+    document.querySelectorAll('.tr-box').forEach(box => {
+      box.classList.toggle('revealed', allRevealed);
+    });
+    this.textContent = allRevealed ? '🙈 Tüm Türkçe Anlamları Gizle' : '👁️ Tüm Türkçe Anlamları Aç';
+  });
+</script>
+</body>
+</html>
